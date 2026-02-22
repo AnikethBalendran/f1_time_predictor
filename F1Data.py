@@ -96,4 +96,5 @@ def main():
         for x in range(0, total_laps):
             print("Lap", x ,":", lap_times_per_lap[x])
 
-main()
+if __name__ == "__main__":
+    main()

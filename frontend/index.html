@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 Strategy Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1>F1 Strategy Simulator</h1>
+      <p class="tagline">Predict total race time from lap count and pit strategy</p>
+    </header>
+
+    <main class="main">
+      <section class="config card">
+        <h2>Race &amp; pit strategy</h2>
+        <div class="field">
+          <label for="total_laps">Total laps</label>
+          <input type="number" id="total_laps" min="1" max="500" value="52" />
+        </div>
+        <div class="field">
+          <label for="pit_time">Pit stop loss (seconds)</label>
+          <input type="number" id="pit_time" min="0" step="0.1" value="20" />
+        </div>
+        <div class="field">
+          <label>Pit stops (lap numbers)</label>
+          <div class="pit-controls">
+            <input type="number" id="num_stops" min="0" max="20" value="1" />
+            <button type="button" id="btn_stops" class="btn btn-secondary">Apply</button>
+          </div>
+          <div id="pit_laps_container" class="pit-laps"></div>
+        </div>
+        <button type="button" id="btn_simulate" class="btn btn-primary">Run simulation</button>
+      </section>
+
+      <section id="results_section" class="results card hidden">
+        <h2>Simulation result</h2>
+        <div class="result-total">
+          <span class="label">Total race time</span>
+          <span id="total_time" class="value">—</span>
+        </div>
+        <div class="chart-wrap">
+          <h3>Lap times</h3>
+          <canvas id="lap_chart" aria-label="Lap times graph"></canvas>
+        </div>
+        <div class="lap-list-wrap">
+          <h3>Lap list</h3>
+          <div id="lap_list" class="lap-list"></div>
+        </div>
+      </section>
+
+      <div id="error" class="error hidden"></div>
+      <div id="loading" class="loading hidden">Running simulation…</div>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
